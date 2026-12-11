@@ -9,10 +9,13 @@ import { getProjects } from '@/server/actions/projects'
 import { getGoals } from '@/server/actions/goals'
 import { getHabits } from '@/server/actions/habits'
 import { getNotes } from '@/server/actions/notes'
+import { generateDayPlan } from '@/server/actions/day-plan'
 
 export default function DashboardPage() {
   const [greeting, setGreeting] = useState('Welcome')
   const [loading, setLoading] = useState(true)
+  const [planning, setPlanning] = useState(false)
+  const [dayPlan, setDayPlan] = useState<string | null>(null)
   const [stats, setStats] = useState({
     tasks: 0,
     completedToday: 0,
@@ -70,6 +73,23 @@ export default function DashboardPage() {
       console.error('Failed to load stats:', error)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleGenerateDayPlan = async () => {
+    setPlanning(true)
+    setDayPlan(null)
+    try {
+      const result = await generateDayPlan()
+      if (result.error) {
+        alert(result.error)
+      } else {
+        setDayPlan(result.plan)
+      }
+    } catch (error) {
+      alert('Failed to generate day plan. Please try again.')
+    } finally {
+      setPlanning(false)
     }
   }
 
@@ -171,19 +191,42 @@ export default function DashboardPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>AI Insights</CardTitle>
-              <CardDescription>Personalized recommendations based on your data</CardDescription>
+              <CardTitle>AI Day Planning</CardTitle>
+              <CardDescription>Let MITRA plan your day based on your tasks and projects</CardDescription>
             </CardHeader>
             <CardContent>
-              <Link
-                href="/ai"
-                className="flex items-center justify-between rounded-xl bg-accent/5 border border-accent/10 px-4 py-3 transition-colors hover:bg-accent/10"
-              >
-                <p className="text-sm text-gray-700">
-                  Chat with your AI companion for personalized suggestions and planning help.
-                </p>
-                <Sparkles className="h-4 w-4 text-accent shrink-0 ml-3" />
-              </Link>
+              {!dayPlan ? (
+                <Button
+                  onClick={handleGenerateDayPlan}
+                  disabled={planning}
+                  className="w-full"
+                >
+                  {planning ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Planning your day...
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-4 w-4 mr-2" />
+                      Plan My Day
+                    </>
+                  )}
+                </Button>
+              ) : (
+                <div className="space-y-3">
+                  <div className="whitespace-pre-wrap text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+                    {dayPlan}
+                  </div>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setDayPlan(null)}
+                  >
+                    Regenerate
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
 

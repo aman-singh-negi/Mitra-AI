@@ -27,6 +27,11 @@ Copy `.env.example` to `.env.local` and configure the following variables:
 - `GEMINI_API_KEY`: Your Google Gemini API key (server-side only, keep secret)
 - `GEMINI_MODEL`: The Gemini model to use (e.g., gemini-3.5-flash-lite)
 
+### Google Fit (OAuth required)
+- `GOOGLE_CLIENT_ID`: Your Google OAuth client ID
+- `GOOGLE_CLIENT_SECRET`: Your Google OAuth client secret (server-side only, keep secret)
+- `GOOGLE_REDIRECT_URI`: Your OAuth redirect URI (e.g., http://localhost:3000/auth/google/callback)
+
 ### Resend
 - `RESEND_API_KEY`: Your Resend API key (server-side only, keep secret)
 - `RESEND_FROM_EMAIL`: Your Resend from email address (server-side only, keep secret)

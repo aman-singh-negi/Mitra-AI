@@ -27,12 +27,6 @@ export default function Home() {
               Get Started
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link
-              href="/api/health"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-[15px] font-medium transition-all duration-200 border border-black/10 bg-white/60 hover:bg-black/[0.04] px-7 h-12 dark:border-white/15 dark:bg-white/[0.06] dark:hover:bg-white/[0.1]"
-            >
-              Health Check
-            </Link>
           </div>
         </div>
 

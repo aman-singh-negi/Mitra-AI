@@ -14,6 +14,7 @@ import {
   Settings,
   LogOut,
   Sparkles,
+  Activity,
 } from 'lucide-react'
 
 const navigation = [
@@ -24,6 +25,7 @@ const navigation = [
   { name: 'Goals', href: '/goals', icon: Target },
   { name: 'Habits', href: '/habits', icon: Flame },
   { name: 'Calendar', href: '/calendar', icon: Calendar },
+  { name: 'Fitness', href: '/fitness', icon: Activity },
   { name: 'Notes', href: '/notes', icon: FileText },
   { name: 'Settings', href: '/settings', icon: Settings },
 ]
