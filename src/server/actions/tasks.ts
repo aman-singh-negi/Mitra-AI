@@ -32,6 +32,7 @@ export async function createTask(data: {
   })
 
   if (error) {
+    console.error('Supabase insert error:', error)
     throw new Error(error.message)
   }
 
