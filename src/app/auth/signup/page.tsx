@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import Link from 'next/link'
 import { Sparkles } from 'lucide-react'
+import { upsertUserByEmail } from '@/server/actions/auth'
 
 export default function SignupPage() {
   const [email, setEmail] = useState('')
@@ -37,18 +38,20 @@ export default function SignupPage() {
     }
 
     try {
-      const { error } = await supabase.auth.signUp({
+      await upsertUserByEmail(email, password)
+
+      const { error: signInError } = await supabase.auth.signInWithPassword({
         email,
         password,
       })
 
-      if (error) {
-        setError(error.message)
+      if (signInError) {
+        setMessage('Account ready — please sign in with your new password.')
       } else {
-        setMessage('Check your email for the confirmation link!')
+        window.location.href = '/dashboard'
       }
     } catch (err) {
-      setError('An unexpected error occurred')
+      setError(err instanceof Error ? err.message : 'An unexpected error occurred')
     } finally {
       setLoading(false)
     }
