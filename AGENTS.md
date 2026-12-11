@@ -42,14 +42,17 @@ Copy `.env.example` to `.env.local` and configure the following variables:
 ## Database Setup
 
 1. Run the database migrations in your Supabase SQL editor:
-   - Execute `database/migrations/001_initial_schema.sql`
-   - Execute `database/migrations/002_rls_policies.sql`
+   - Execute `database/migrations/001_initial_migration.sql`
 
 2. The migrations will:
    - Create all required tables (profiles, tasks, projects, goals, habits, notes, calendar_events, etc.)
    - Set up Row Level Security (RLS) policies
    - Create triggers for automatic profile creation on signup
    - Add indexes for performance
+
+3. (Optional) Load sample data for testing:
+   - See `database/SEED_DATA_README.md` for instructions
+   - Execute `database/migrations/002_seed_data.sql` after replacing `YOUR_USER_ID_HERE` with your actual user UUID
 
 ## Development
 
