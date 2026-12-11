@@ -13,6 +13,23 @@ export async function getDashboardStats() {
 
   const userId = user.id
 
+  // Ensure profile exists - create if missing
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('id')
+    .eq('id', userId)
+    .single()
+
+  if (!profile) {
+    // Create profile if it doesn't exist
+    await supabase
+      .from('profiles')
+      .insert({
+        id: userId,
+        email: user.email || '',
+      })
+  }
+
   // Get all stats in a single query using count() for efficiency
   const [tasksResult, projectsResult, goalsResult, habitsResult, notesResult] = await Promise.all([
     // Get tasks with status for stats

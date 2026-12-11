@@ -21,6 +21,27 @@ export async function createTask(data: {
       return { success: false, error: 'Unauthorized' }
     }
 
+    // Ensure profile exists - create if missing
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('id')
+      .eq('id', user.id)
+      .single()
+
+    if (!profile) {
+      // Create profile if it doesn't exist
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .insert({
+          id: user.id,
+          email: user.email || '',
+        })
+      if (profileError) {
+        console.error('Failed to create profile:', profileError)
+        return { success: false, error: 'Failed to create user profile' }
+      }
+    }
+
     const { error } = await supabase.from('tasks').insert({
       user_id: user.id,
       title: data.title,
@@ -52,6 +73,23 @@ export async function getTasks() {
 
   if (!user) {
     throw new Error('Unauthorized')
+  }
+
+  // Ensure profile exists - create if missing
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('id')
+    .eq('id', user.id)
+    .single()
+
+  if (!profile) {
+    // Create profile if it doesn't exist
+    await supabase
+      .from('profiles')
+      .insert({
+        id: user.id,
+        email: user.email || '',
+      })
   }
 
   const { data, error } = await supabase
@@ -86,6 +124,23 @@ export async function updateTask(id: string, data: {
       return { success: false, error: 'Unauthorized' }
     }
 
+    // Ensure profile exists - create if missing
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('id')
+      .eq('id', user.id)
+      .single()
+
+    if (!profile) {
+      // Create profile if it doesn't exist
+      await supabase
+        .from('profiles')
+        .insert({
+          id: user.id,
+          email: user.email || '',
+        })
+    }
+
     const updateData: any = { ...data }
     if (data.status === 'COMPLETED' && !data.completed_at) {
       updateData.completed_at = new Date().toISOString()
@@ -117,6 +172,23 @@ export async function deleteTask(id: string) {
 
     if (!user) {
       return { success: false, error: 'Unauthorized' }
+    }
+
+    // Ensure profile exists - create if missing
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('id')
+      .eq('id', user.id)
+      .single()
+
+    if (!profile) {
+      // Create profile if it doesn't exist
+      await supabase
+        .from('profiles')
+        .insert({
+          id: user.id,
+          email: user.email || '',
+        })
     }
 
     const { error } = await supabase
