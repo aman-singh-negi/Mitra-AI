@@ -25,7 +25,7 @@ Copy `.env.example` to `.env.local` and configure the following variables:
 
 ### Google Gemini
 - `GEMINI_API_KEY`: Your Google Gemini API key (server-side only, keep secret)
-- `GEMINI_MODEL`: The Gemini model to use (e.g., gemini-3.8-flash)
+- `GEMINI_MODEL`: The Gemini model to use (e.g., gemini-3.5-flash-lite)
 
 ### Resend
 - `RESEND_API_KEY`: Your Resend API key (server-side only, keep secret)

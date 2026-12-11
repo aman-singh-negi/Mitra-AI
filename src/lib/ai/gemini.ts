@@ -6,7 +6,7 @@ export interface AIResponse {
   error?: string
 }
 
-function getGeminiModel() {
+function getGeminiModel(systemInstruction?: string) {
   if (!env.GEMINI_API_KEY) {
     throw new Error('GEMINI_API_KEY is not set')
   }
@@ -16,7 +16,10 @@ function getGeminiModel() {
   }
 
   const genAI = new GoogleGenerativeAI(env.GEMINI_API_KEY)
-  return genAI.getGenerativeModel({ model: env.GEMINI_MODEL })
+  return genAI.getGenerativeModel({
+    model: env.GEMINI_MODEL,
+    ...(systemInstruction ? { systemInstruction } : {}),
+  })
 }
 
 export async function generateText(prompt: string): Promise<AIResponse> {
@@ -29,6 +32,37 @@ export async function generateText(prompt: string): Promise<AIResponse> {
     return { text }
   } catch (error) {
     console.error('Gemini API error:', error)
+    return {
+      text: '',
+      error: error instanceof Error ? error.message : 'Unknown error occurred'
+    }
+  }
+}
+
+export interface ChatMessage {
+  role: 'user' | 'model'
+  content: string
+}
+
+const MITRA_SYSTEM_PROMPT = `You are MITRA, a warm and concise personal AI companion inside a productivity app. You help the user with tasks, goals, habits, notes, calendar, and general life management. Keep answers practical and brief. If the user asks about their personal data, explain that you can offer general guidance and they can check the relevant section of the app.`
+
+export async function generateChatResponse(
+  messages: ChatMessage[]
+): Promise<AIResponse> {
+  try {
+    const model = getGeminiModel(MITRA_SYSTEM_PROMPT)
+    const contents = messages.map((m) => ({
+      role: m.role,
+      parts: [{ text: m.content }],
+    }))
+
+    const result = await model.generateContent({ contents })
+    const response = await result.response
+    const text = response.text()
+
+    return { text }
+  } catch (error) {
+    console.error('Gemini chat error:', error)
     return {
       text: '',
       error: error instanceof Error ? error.message : 'Unknown error occurred'

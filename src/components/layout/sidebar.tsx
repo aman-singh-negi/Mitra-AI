@@ -18,6 +18,7 @@ import {
 
 const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
+  { name: 'AI Companion', href: '/ai', icon: Sparkles },
   { name: 'Tasks', href: '/tasks', icon: CheckSquare },
   { name: 'Projects', href: '/projects', icon: FolderKanban },
   { name: 'Goals', href: '/goals', icon: Target },

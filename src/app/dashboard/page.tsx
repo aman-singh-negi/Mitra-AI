@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { CheckSquare, FolderKanban, Target, Flame, FileText, Sparkles, Loader2 } from 'lucide-react'
 import { getTasks } from '@/server/actions/tasks'
@@ -174,11 +175,15 @@ export default function DashboardPage() {
               <CardDescription>Personalized recommendations based on your data</CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="p-4 bg-gray-50 rounded-lg border border-gray-200">
-                <p className="text-sm text-gray-600">
-                  AI recommendations will be available once the recommendation engine is implemented. Currently using real data from your tasks, projects, goals, habits, and notes.
+              <Link
+                href="/ai"
+                className="flex items-center justify-between rounded-xl bg-accent/5 border border-accent/10 px-4 py-3 transition-colors hover:bg-accent/10"
+              >
+                <p className="text-sm text-gray-700">
+                  Chat with your AI companion for personalized suggestions and planning help.
                 </p>
-              </div>
+                <Sparkles className="h-4 w-4 text-accent shrink-0 ml-3" />
+              </Link>
             </CardContent>
           </Card>
 
