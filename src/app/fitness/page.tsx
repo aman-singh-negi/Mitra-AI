@@ -23,8 +23,13 @@ export default function FitnessPage() {
   const [loading, setLoading] = useState(true)
   const [data, setData] = useState<FitnessData | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [connected, setConnected] = useState(false)
 
   useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search)
+    if (urlParams.get('connected') === 'true') {
+      setConnected(true)
+    }
     loadFitnessData()
   }, [])
 
@@ -44,6 +49,18 @@ export default function FitnessPage() {
     } finally {
       setLoading(false)
     }
+  }
+
+  const handleConnectGoogleFit = () => {
+    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID
+    if (!clientId) {
+      setError('Google OAuth not configured. Add NEXT_PUBLIC_GOOGLE_CLIENT_ID to your environment.')
+      return
+    }
+    const redirectUri = encodeURIComponent(`${window.location.origin}/auth/google/callback`)
+    const scope = encodeURIComponent('https://www.googleapis.com/auth/fitness.activity.read')
+    const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=${scope}&access_type=offline&prompt=consent`
+    window.location.href = authUrl
   }
 
   const stats = [
@@ -84,9 +101,12 @@ export default function FitnessPage() {
           <h1 className="text-4xl font-bold tracking-tight text-gray-900">Fitness</h1>
           <p className="text-muted mt-1.5 text-[15px]">Track your health and activity</p>
         </div>
-        <button className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-black/[0.04] dark:border-white/[0.08] dark:bg-white/[0.06]">
+        <button
+          onClick={handleConnectGoogleFit}
+          className="flex items-center gap-2 rounded-xl border border-black/[0.06] bg-white px-4 py-2 text-sm font-medium transition-colors hover:bg-black/[0.04] dark:border-white/[0.08] dark:bg-white/[0.06]"
+        >
           <Settings className="h-4 w-4" />
-          Connect Google Fit
+          {connected ? 'Connected' : 'Connect Google Fit'}
         </button>
       </div>
 
