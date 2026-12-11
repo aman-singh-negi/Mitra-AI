@@ -20,17 +20,16 @@ export async function createTask(data: {
     throw new Error('Unauthorized')
   }
 
-  // Convert date from DD-MM-YYYY to ISO format (YYYY-MM-DD)
+  // Validate and format date (HTML date inputs return YYYY-MM-DD format)
   let formattedDueDate = data.due_date || null
-  if (data.due_date && data.due_date.includes('-')) {
-    const parts = data.due_date.split('-')
-    if (parts.length === 3) {
-      // Check if it's DD-MM-YYYY format
-      const [day, month, year] = parts
-      if (day.length === 2 && month.length === 2 && year.length === 4) {
-        formattedDueDate = `${year}-${month}-${day}`
-      }
+  if (data.due_date) {
+    // Try to parse the date to validate it
+    const date = new Date(data.due_date)
+    if (isNaN(date.getTime())) {
+      throw new Error('Invalid date format')
     }
+    // Format as ISO string for database
+    formattedDueDate = date.toISOString().split('T')[0]
   }
 
   const { error } = await supabase.from('tasks').insert({
@@ -97,16 +96,13 @@ export async function updateTask(id: string, data: {
     updateData.completed_at = new Date().toISOString()
   }
 
-  // Convert date from DD-MM-YYYY to ISO format (YYYY-MM-DD)
-  if (data.due_date && data.due_date.includes('-')) {
-    const parts = data.due_date.split('-')
-    if (parts.length === 3) {
-      // Check if it's DD-MM-YYYY format
-      const [day, month, year] = parts
-      if (day.length === 2 && month.length === 2 && year.length === 4) {
-        updateData.due_date = `${year}-${month}-${day}`
-      }
+  // Validate and format date (HTML date inputs return YYYY-MM-DD format)
+  if (data.due_date) {
+    const date = new Date(data.due_date)
+    if (isNaN(date.getTime())) {
+      throw new Error('Invalid date format')
     }
+    updateData.due_date = date.toISOString().split('T')[0]
   }
 
   const { error } = await supabase

@@ -194,6 +194,8 @@ export default function TasksPage() {
                     type="date"
                     value={newTask.due_date}
                     onChange={(e) => setNewTask({ ...newTask, due_date: e.target.value })}
+                    min="2000-01-01"
+                    max="2100-12-31"
                   />
                 </div>
               </div>
