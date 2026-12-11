@@ -5,11 +5,7 @@ import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { CheckSquare, FolderKanban, Target, Flame, FileText, Sparkles, Loader2 } from 'lucide-react'
-import { getTasks } from '@/server/actions/tasks'
-import { getProjects } from '@/server/actions/projects'
-import { getGoals } from '@/server/actions/goals'
-import { getHabits } from '@/server/actions/habits'
-import { getNotes } from '@/server/actions/notes'
+import { getDashboardStats } from '@/server/actions/dashboard'
 import { generateDayPlan } from '@/server/actions/day-plan'
 
 export default function DashboardPage() {
@@ -42,34 +38,8 @@ export default function DashboardPage() {
   const loadStats = async () => {
     try {
       setLoading(true)
-      const [tasks, projects, goals, habits, notes] = await Promise.all([
-        getTasks(),
-        getProjects(),
-        getGoals(),
-        getHabits(),
-        getNotes(),
-      ])
-
-      const today = new Date().toISOString().split('T')[0]
-      const completedToday = tasks?.filter((t: any) => t.status === 'COMPLETED' && t.completed_at?.startsWith(today)).length || 0
-      const totalTasks = tasks?.length || 0
-      const totalCompleted = tasks?.filter((t: any) => t.status === 'COMPLETED').length || 0
-      const completionRate = totalTasks > 0 ? Math.round((totalCompleted / totalTasks) * 100) : 0
-      const averageProgress = goals?.length > 0
-        ? Math.round(goals.reduce((sum: number, g: any) => sum + g.progress, 0) / goals.length)
-        : 0
-
-      setStats({
-        tasks: totalTasks,
-        completedToday,
-        projects: projects?.length || 0,
-        goals: goals?.length || 0,
-        averageProgress,
-        habits: habits?.length || 0,
-        streak: 0,
-        notes: notes?.length || 0,
-        completionRate,
-      })
+      const stats = await getDashboardStats()
+      setStats(stats)
     } catch (error) {
       console.error('Failed to load stats:', error)
     } finally {
@@ -77,7 +47,19 @@ export default function DashboardPage() {
     }
   }
 
-  const handleGenerateDayPlan = async () => {
+  const StatCardSkeleton = () => (
+  <Card>
+    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+      <div className="h-4 w-20 bg-gray-200 rounded animate-pulse" />
+      <div className="h-8 w-8 bg-gray-200 rounded-lg animate-pulse" />
+    </CardHeader>
+    <CardContent>
+      <div className="h-8 w-16 bg-gray-200 rounded animate-pulse" />
+    </CardContent>
+  </Card>
+)
+
+const handleGenerateDayPlan = async () => {
     setPlanning(true)
     setDayPlan(null)
     try {
@@ -102,12 +84,14 @@ export default function DashboardPage() {
       </div>
 
       {loading ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <Loader2 className="h-8 w-8 mx-auto text-gray-400 animate-spin" />
-            <p className="text-gray-500 mt-2">Loading dashboard...</p>
-          </CardContent>
-        </Card>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+          <StatCardSkeleton />
+        </div>
       ) : (
         <>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

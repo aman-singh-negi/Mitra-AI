@@ -11,6 +11,23 @@ import { createTask, getTasks, updateTask, deleteTask } from '@/server/actions/t
 type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'COMPLETED' | 'CANCELLED'
 type TaskPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT'
 
+const TaskCardSkeleton = () => (
+  <Card>
+    <CardContent className="p-4">
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex-1 space-y-2">
+          <div className="h-5 w-3/4 bg-gray-200 rounded animate-pulse" />
+          <div className="h-4 w-1/2 bg-gray-200 rounded animate-pulse" />
+        </div>
+        <div className="flex gap-2">
+          <div className="h-8 w-8 bg-gray-200 rounded-lg animate-pulse" />
+          <div className="h-8 w-8 bg-gray-200 rounded-lg animate-pulse" />
+        </div>
+      </div>
+    </CardContent>
+  </Card>
+)
+
 interface Task {
   id: string
   title: string
@@ -210,12 +227,11 @@ export default function TasksPage() {
 
       <div className="space-y-3">
         {loading ? (
-          <Card>
-            <CardContent className="py-12 text-center">
-              <Loader2 className="h-8 w-8 mx-auto text-gray-400 animate-spin" />
-              <p className="text-gray-500 mt-2">Loading tasks...</p>
-            </CardContent>
-          </Card>
+          <>
+            <TaskCardSkeleton />
+            <TaskCardSkeleton />
+            <TaskCardSkeleton />
+          </>
         ) : filteredTasks.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">

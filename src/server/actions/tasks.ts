@@ -20,12 +20,25 @@ export async function createTask(data: {
     throw new Error('Unauthorized')
   }
 
+  // Convert date from DD-MM-YYYY to ISO format (YYYY-MM-DD)
+  let formattedDueDate = data.due_date || null
+  if (data.due_date && data.due_date.includes('-')) {
+    const parts = data.due_date.split('-')
+    if (parts.length === 3) {
+      // Check if it's DD-MM-YYYY format
+      const [day, month, year] = parts
+      if (day.length === 2 && month.length === 2 && year.length === 4) {
+        formattedDueDate = `${year}-${month}-${day}`
+      }
+    }
+  }
+
   const { error } = await supabase.from('tasks').insert({
     user_id: user.id,
     title: data.title,
     description: data.description || null,
     priority: data.priority,
-    due_date: data.due_date || null,
+    due_date: formattedDueDate,
     estimated_duration: data.estimated_duration || null,
     project_id: data.project_id || null,
     goal_id: data.goal_id || null,
@@ -82,6 +95,18 @@ export async function updateTask(id: string, data: {
   const updateData: any = { ...data }
   if (data.status === 'COMPLETED' && !data.completed_at) {
     updateData.completed_at = new Date().toISOString()
+  }
+
+  // Convert date from DD-MM-YYYY to ISO format (YYYY-MM-DD)
+  if (data.due_date && data.due_date.includes('-')) {
+    const parts = data.due_date.split('-')
+    if (parts.length === 3) {
+      // Check if it's DD-MM-YYYY format
+      const [day, month, year] = parts
+      if (day.length === 2 && month.length === 2 && year.length === 4) {
+        updateData.due_date = `${year}-${month}-${day}`
+      }
+    }
   }
 
   const { error } = await supabase
