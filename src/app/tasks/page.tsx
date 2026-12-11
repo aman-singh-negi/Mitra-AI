@@ -46,7 +46,6 @@ export default function TasksPage() {
     title: '',
     description: '',
     priority: 'MEDIUM' as TaskPriority,
-    due_date: '',
   })
   const [filter, setFilter] = useState<'ALL' | TaskStatus>('ALL')
   const [error, setError] = useState<string | null>(null)
@@ -72,42 +71,38 @@ export default function TasksPage() {
     if (!newTask.title.trim()) return
 
     setError(null)
-    try {
-      await createTask({
-        title: newTask.title,
-        description: newTask.description,
-        priority: newTask.priority,
-        due_date: newTask.due_date || undefined,
-      })
-      setNewTask({ title: '', description: '', priority: 'MEDIUM', due_date: '' })
+    const result = await createTask({
+      title: newTask.title,
+      description: newTask.description,
+      priority: newTask.priority,
+    })
+
+    if (result.success) {
+      setNewTask({ title: '', description: '', priority: 'MEDIUM' })
       setShowCreateForm(false)
       await loadTasks()
-    } catch (error) {
-      console.error('Failed to create task:', error)
-      const message = error instanceof Error ? error.message : 'Unknown error'
-      setError(`Failed to create task: ${message}`)
+    } else {
+      setError(result.error || 'Failed to create task')
     }
   }
 
   const handleUpdateStatus = async (taskId: string, status: TaskStatus) => {
     setError(null)
-    try {
-      await updateTask(taskId, { status })
+    const result = await updateTask(taskId, { status })
+    if (result.success) {
       await loadTasks()
-    } catch (error) {
-      console.error('Failed to update task:', error)
-      setError('Failed to update task. Please try again.')
+    } else {
+      setError(result.error || 'Failed to update task')
     }
   }
 
   const handleDeleteTask = async (taskId: string) => {
     setError(null)
-    try {
-      await deleteTask(taskId)
+    const result = await deleteTask(taskId)
+    if (result.success) {
       await loadTasks()
-    } catch (error) {
-      console.error('Failed to delete task:', error)
-      setError('Failed to delete task. Please try again.')
+    } else {
+      setError(result.error || 'Failed to delete task')
     }
   }
 
@@ -184,36 +179,21 @@ export default function TasksPage() {
                   onChange={(e) => setNewTask({ ...newTask, description: e.target.value })}
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label htmlFor="priority" className="text-sm font-medium">
-                    Priority
-                  </label>
-                  <select
-                    id="priority"
-                    value={newTask.priority}
-                    onChange={(e) => setNewTask({ ...newTask, priority: e.target.value as TaskPriority })}
-                    className="flex h-11 w-full rounded-xl border border-black/[0.08] bg-white px-4 py-2 text-[15px] transition-all focus-visible:outline-none focus-visible:border-accent/50 focus-visible:ring-4 focus-visible:ring-accent/15 dark:border-white/10 dark:bg-white/[0.06]"
-                  >
-                    <option value="LOW">Low</option>
-                    <option value="MEDIUM">Medium</option>
-                    <option value="HIGH">High</option>
-                    <option value="URGENT">Urgent</option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label htmlFor="due_date" className="text-sm font-medium">
-                    Due Date
-                  </label>
-                  <Input
-                    id="due_date"
-                    type="date"
-                    value={newTask.due_date}
-                    onChange={(e) => setNewTask({ ...newTask, due_date: e.target.value })}
-                    min="2000-01-01"
-                    max="2100-12-31"
-                  />
-                </div>
+              <div className="space-y-2">
+                <label htmlFor="priority" className="text-sm font-medium">
+                  Priority
+                </label>
+                <select
+                  id="priority"
+                  value={newTask.priority}
+                  onChange={(e) => setNewTask({ ...newTask, priority: e.target.value as TaskPriority })}
+                  className="flex h-11 w-full rounded-xl border border-black/[0.08] bg-white px-4 py-2 text-[15px] transition-all focus-visible:outline-none focus-visible:border-accent/50 focus-visible:ring-4 focus-visible:ring-accent/15 dark:border-white/10 dark:bg-white/[0.06]"
+                >
+                  <option value="LOW">Low</option>
+                  <option value="MEDIUM">Medium</option>
+                  <option value="HIGH">High</option>
+                  <option value="URGENT">Urgent</option>
+                </select>
               </div>
               <div className="flex gap-2">
                 <Button type="submit">Create Task</Button>

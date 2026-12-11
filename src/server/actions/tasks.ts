@@ -13,43 +13,37 @@ export async function createTask(data: {
   project_id?: string
   goal_id?: string
 }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-  if (!user) {
-    throw new Error('Unauthorized')
-  }
-
-  // Validate and format date (HTML date inputs return YYYY-MM-DD format)
-  let formattedDueDate = data.due_date || null
-  if (data.due_date) {
-    // Try to parse the date to validate it
-    const date = new Date(data.due_date)
-    if (isNaN(date.getTime())) {
-      throw new Error('Invalid date format')
+    if (!user) {
+      return { success: false, error: 'Unauthorized' }
     }
-    // Format as ISO string for database
-    formattedDueDate = date.toISOString().split('T')[0]
+
+    const { error } = await supabase.from('tasks').insert({
+      user_id: user.id,
+      title: data.title,
+      description: data.description || null,
+      priority: data.priority,
+      due_date: data.due_date || null,
+      estimated_duration: data.estimated_duration || null,
+      project_id: data.project_id || null,
+      goal_id: data.goal_id || null,
+    })
+
+    if (error) {
+      console.error('Supabase insert error:', error)
+      return { success: false, error: error.message }
+    }
+
+    revalidatePath('/tasks')
+    revalidatePath('/dashboard')
+    return { success: true }
+  } catch (error) {
+    console.error('Server error in createTask:', error)
+    return { success: false, error: 'Server error occurred' }
   }
-
-  const { error } = await supabase.from('tasks').insert({
-    user_id: user.id,
-    title: data.title,
-    description: data.description || null,
-    priority: data.priority,
-    due_date: formattedDueDate,
-    estimated_duration: data.estimated_duration || null,
-    project_id: data.project_id || null,
-    goal_id: data.goal_id || null,
-  })
-
-  if (error) {
-    console.error('Supabase insert error:', error)
-    throw new Error(error.message)
-  }
-
-  revalidatePath('/tasks')
-  revalidatePath('/dashboard')
 }
 
 export async function getTasks() {
@@ -84,59 +78,62 @@ export async function updateTask(id: string, data: {
   project_id?: string
   goal_id?: string
 }) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-  if (!user) {
-    throw new Error('Unauthorized')
-  }
-
-  const updateData: any = { ...data }
-  if (data.status === 'COMPLETED' && !data.completed_at) {
-    updateData.completed_at = new Date().toISOString()
-  }
-
-  // Validate and format date (HTML date inputs return YYYY-MM-DD format)
-  if (data.due_date) {
-    const date = new Date(data.due_date)
-    if (isNaN(date.getTime())) {
-      throw new Error('Invalid date format')
+    if (!user) {
+      return { success: false, error: 'Unauthorized' }
     }
-    updateData.due_date = date.toISOString().split('T')[0]
+
+    const updateData: any = { ...data }
+    if (data.status === 'COMPLETED' && !data.completed_at) {
+      updateData.completed_at = new Date().toISOString()
+    }
+
+    const { error } = await supabase
+      .from('tasks')
+      .update(updateData)
+      .eq('id', id)
+      .eq('user_id', user.id)
+
+    if (error) {
+      return { success: false, error: error.message }
+    }
+
+    revalidatePath('/tasks')
+    revalidatePath('/dashboard')
+    return { success: true }
+  } catch (error) {
+    console.error('Server error in updateTask:', error)
+    return { success: false, error: 'Server error occurred' }
   }
-
-  const { error } = await supabase
-    .from('tasks')
-    .update(updateData)
-    .eq('id', id)
-    .eq('user_id', user.id)
-
-  if (error) {
-    throw new Error(error.message)
-  }
-
-  revalidatePath('/tasks')
-  revalidatePath('/dashboard')
 }
 
 export async function deleteTask(id: string) {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  try {
+    const supabase = await createClient()
+    const { data: { user } } = await supabase.auth.getUser()
 
-  if (!user) {
-    throw new Error('Unauthorized')
+    if (!user) {
+      return { success: false, error: 'Unauthorized' }
+    }
+
+    const { error } = await supabase
+      .from('tasks')
+      .delete()
+      .eq('id', id)
+      .eq('user_id', user.id)
+
+    if (error) {
+      return { success: false, error: error.message }
+    }
+
+    revalidatePath('/tasks')
+    revalidatePath('/dashboard')
+    return { success: true }
+  } catch (error) {
+    console.error('Server error in deleteTask:', error)
+    return { success: false, error: 'Server error occurred' }
   }
-
-  const { error } = await supabase
-    .from('tasks')
-    .delete()
-    .eq('id', id)
-    .eq('user_id', user.id)
-
-  if (error) {
-    throw new Error(error.message)
-  }
-
-  revalidatePath('/tasks')
-  revalidatePath('/dashboard')
 }
