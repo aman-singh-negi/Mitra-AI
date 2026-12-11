@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 import { CheckSquare, FolderKanban, Target, Flame, FileText, Sparkles, Loader2 } from 'lucide-react'
 import { getTasks } from '@/server/actions/tasks'
 import { getProjects } from '@/server/actions/projects'
