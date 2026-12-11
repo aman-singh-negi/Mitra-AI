@@ -34,7 +34,11 @@ export default function LoginPage() {
       })
 
       if (error) {
-        setError(error.message)
+        setError(
+          error.message === 'fetch failed'
+            ? 'Could not reach the server. Check your connection and try again.'
+            : error.message
+        )
       } else {
         window.location.href = '/dashboard'
       }

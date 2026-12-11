@@ -51,7 +51,12 @@ export default function SignupPage() {
         window.location.href = '/dashboard'
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'An unexpected error occurred')
+      const message = err instanceof Error ? err.message : ''
+      setError(
+        message === 'fetch failed' || message === ''
+          ? 'Could not reach the server. Check your connection and try again.'
+          : message
+      )
     } finally {
       setLoading(false)
     }
