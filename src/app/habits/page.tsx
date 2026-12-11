@@ -117,8 +117,8 @@ export default function HabitsPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Habits</h1>
-          <p className="text-gray-600 mt-1">Track your daily habits</p>
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900">Habits</h1>
+          <p className="text-muted mt-1.5 text-[15px]">Track your daily habits</p>
         </div>
         <Button onClick={() => setShowCreateForm(!showCreateForm)}>
           <Plus className="h-4 w-4 mr-2" />
@@ -165,7 +165,7 @@ export default function HabitsPage() {
                     id="frequency"
                     value={newHabit.frequency}
                     onChange={(e) => setNewHabit({ ...newHabit, frequency: e.target.value })}
-                    className="flex h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm"
+                    className="flex h-11 w-full rounded-xl border border-black/[0.08] bg-white px-4 py-2 text-[15px] transition-all focus-visible:outline-none focus-visible:border-accent/50 focus-visible:ring-4 focus-visible:ring-accent/15 dark:border-white/10 dark:bg-white/[0.06]"
                   >
                     <option value="DAILY">Daily</option>
                     <option value="WEEKLY">Weekly</option>

@@ -5,8 +5,8 @@ export default function KnowledgePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-gray-900">Knowledge Graph</h1>
-        <p className="text-gray-600 mt-1">Visualize your connections</p>
+        <h1 className="text-4xl font-bold tracking-tight text-gray-900">Knowledge Graph</h1>
+        <p className="text-muted mt-1.5 text-[15px]">Visualize your connections</p>
       </div>
 
       <Card>

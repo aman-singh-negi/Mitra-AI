@@ -14,7 +14,7 @@ export default function LogoutPage() {
   }, [router])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-100 via-background to-gray-100">
       <p>Signing out...</p>
     </div>
   )

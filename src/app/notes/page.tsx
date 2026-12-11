@@ -86,8 +86,8 @@ export default function NotesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Notes</h1>
-          <p className="text-gray-600 mt-1">Your second brain</p>
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900">Notes</h1>
+          <p className="text-muted mt-1.5 text-[15px]">Your second brain</p>
         </div>
         <Button onClick={() => setShowCreateForm(!showCreateForm)}>
           <Plus className="h-4 w-4 mr-2" />

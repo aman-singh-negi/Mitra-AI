@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import Link from 'next/link'
+import { Sparkles } from 'lucide-react'
 
 export default function SignupPage() {
   const [email, setEmail] = useState('')
@@ -54,18 +55,23 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--background)] px-4">
-      <Card className="w-full max-w-md shadow-lg">
-        <CardHeader className="space-y-2 pb-6">
-          <CardTitle className="text-3xl font-semibold tracking-tight">Create an account</CardTitle>
-          <CardDescription className="text-base">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-100 via-background to-gray-100 px-4">
+      <Card className="w-full max-w-md">
+        <div className="flex justify-center pt-6">
+          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0a84ff] to-[#5e5ce6] shadow-md">
+            <Sparkles className="h-6 w-6 text-white" />
+          </span>
+        </div>
+        <CardHeader className="space-y-1 pt-4 text-center">
+          <CardTitle className="text-2xl font-semibold">Create an account</CardTitle>
+          <CardDescription>
             Get started with MITRA
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSignup} className="space-y-5">
+          <form onSubmit={handleSignup} className="space-y-4">
             <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-medium text-[var(--foreground)]">
+              <label htmlFor="email" className="text-sm font-medium">
                 Email
               </label>
               <Input
@@ -79,7 +85,7 @@ export default function SignupPage() {
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="password" className="text-sm font-medium text-[var(--foreground)]">
+              <label htmlFor="password" className="text-sm font-medium">
                 Password
               </label>
               <Input
@@ -94,7 +100,7 @@ export default function SignupPage() {
               />
             </div>
             <div className="space-y-2">
-              <label htmlFor="confirmPassword" className="text-sm font-medium text-[var(--foreground)]">
+              <label htmlFor="confirmPassword" className="text-sm font-medium">
                 Confirm Password
               </label>
               <Input
@@ -109,22 +115,22 @@ export default function SignupPage() {
               />
             </div>
             {error && (
-              <div className="text-sm text-[var(--destructive)] bg-[var(--destructive)]/10 p-3 rounded-lg border border-[var(--destructive)]/20">
+              <div className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">
                 {error}
               </div>
             )}
             {message && (
-              <div className="text-sm text-green-600 bg-green-50 p-3 rounded-lg border border-green-200">
+              <div className="text-sm text-green-600 bg-green-50 p-3 rounded-lg">
                 {message}
               </div>
             )}
-            <Button type="submit" className="w-full" size="lg" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading}>
               {loading ? 'Creating account...' : 'Sign up'}
             </Button>
           </form>
-          <div className="mt-6 text-center text-sm">
-            <span className="text-[var(--muted-foreground)]">Already have an account? </span>
-            <Link href="/auth/login" className="text-[var(--primary)] hover:underline font-medium">
+          <div className="mt-4 text-center text-sm">
+            <span className="text-gray-600">Already have an account? </span>
+            <Link href="/auth/login" className="text-gray-900 hover:underline font-medium">
               Sign in
             </Link>
           </div>

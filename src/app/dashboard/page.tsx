@@ -75,8 +75,8 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-gray-900">{greeting}</h1>
-        <p className="text-gray-600 mt-1">Welcome to MITRA</p>
+        <h1 className="text-4xl font-bold tracking-tight text-gray-900">{greeting}</h1>
+        <p className="text-muted mt-1.5 text-[15px]">Welcome to MITRA</p>
       </div>
 
       {loading ? (
@@ -92,7 +92,9 @@ export default function DashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Today's Tasks</CardTitle>
-                <CheckSquare className="h-4 w-4 text-gray-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-50 dark:bg-blue-500/15">
+                  <CheckSquare className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                </span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-semibold">{stats.tasks}</div>
@@ -103,7 +105,9 @@ export default function DashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Active Projects</CardTitle>
-                <FolderKanban className="h-4 w-4 text-gray-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10">
+                  <FolderKanban className="h-4 w-4 text-purple-500" />
+                </span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-semibold">{stats.projects}</div>
@@ -114,7 +118,9 @@ export default function DashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Goals Progress</CardTitle>
-                <Target className="h-4 w-4 text-gray-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-green-50 dark:bg-green-500/15">
+                  <Target className="h-4 w-4 text-green-600 dark:text-green-400" />
+                </span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-semibold">{stats.averageProgress}%</div>
@@ -125,7 +131,9 @@ export default function DashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Habits</CardTitle>
-                <Flame className="h-4 w-4 text-gray-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-100">
+                  <Flame className="h-4 w-4 text-orange-500" />
+                </span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-semibold">{stats.habits}</div>
@@ -136,7 +144,9 @@ export default function DashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Notes</CardTitle>
-                <FileText className="h-4 w-4 text-gray-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-yellow-100">
+                  <FileText className="h-4 w-4 text-yellow-800" />
+                </span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-semibold">{stats.notes}</div>
@@ -147,7 +157,9 @@ export default function DashboardPage() {
             <Card>
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                 <CardTitle className="text-sm font-medium">Completion Rate</CardTitle>
-                <Sparkles className="h-4 w-4 text-gray-500" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent/10">
+                  <Sparkles className="h-4 w-4 text-accent" />
+                </span>
               </CardHeader>
               <CardContent>
                 <div className="text-2xl font-semibold">{stats.completionRate}%</div>

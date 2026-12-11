@@ -5,8 +5,8 @@ export default function AnalyticsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-gray-900">Analytics</h1>
-        <p className="text-gray-600 mt-1">Your productivity insights</p>
+        <h1 className="text-4xl font-bold tracking-tight text-gray-900">Analytics</h1>
+        <p className="text-muted mt-1.5 text-[15px]">Your productivity insights</p>
       </div>
 
       <Card>

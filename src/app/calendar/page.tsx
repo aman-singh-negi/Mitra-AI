@@ -109,8 +109,8 @@ export default function CalendarPage() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Calendar</h1>
-          <p className="text-gray-600 mt-1">Manage your schedule</p>
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900">Calendar</h1>
+          <p className="text-muted mt-1.5 text-[15px]">Manage your schedule</p>
         </div>
         <Card>
           <CardContent className="py-12 text-center">
@@ -126,8 +126,8 @@ export default function CalendarPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-semibold text-gray-900">Calendar</h1>
-          <p className="text-gray-600 mt-1">Manage your schedule</p>
+          <h1 className="text-4xl font-bold tracking-tight text-gray-900">Calendar</h1>
+          <p className="text-muted mt-1.5 text-[15px]">Manage your schedule</p>
         </div>
         <Button onClick={() => setShowCreateForm(!showCreateForm)}>
           <Plus className="h-4 w-4 mr-2" />

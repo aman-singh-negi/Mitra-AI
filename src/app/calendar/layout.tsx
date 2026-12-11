@@ -11,7 +11,7 @@ export default function CalendarLayout({
       <Sidebar />
       <div className="flex flex-1 flex-col">
         <Header />
-        <main className="flex-1 overflow-auto bg-gray-50 p-6">
+        <main className="flex-1 overflow-auto bg-gray-50 p-8">
           {children}
         </main>
       </div>
