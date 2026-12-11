@@ -153,7 +153,8 @@ Required Vercel environment variables:
 **Important:** This repository is connected to Vercel for automatic deployment. When making changes:
 
 1. Make your code changes
-2. Automatically commit and push to GitHub (Devin will handle this)
+2. Always run the project locally (`npm run dev`) to verify it works
+3. Automatically commit and push to GitHub (Devin will handle this) — never leave changes unpushed
 3. Vercel will automatically detect the push and deploy the update
 4. Monitor deployment at https://vercel.com
 
