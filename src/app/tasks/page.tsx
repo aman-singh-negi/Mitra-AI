@@ -49,6 +49,7 @@ export default function TasksPage() {
     due_date: '',
   })
   const [filter, setFilter] = useState<'ALL' | TaskStatus>('ALL')
+  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     loadTasks()
@@ -70,6 +71,7 @@ export default function TasksPage() {
     e.preventDefault()
     if (!newTask.title.trim()) return
 
+    setError(null)
     try {
       await createTask({
         title: newTask.title,
@@ -83,27 +85,29 @@ export default function TasksPage() {
     } catch (error) {
       console.error('Failed to create task:', error)
       const message = error instanceof Error ? error.message : 'Unknown error'
-      alert(`Failed to create task: ${message}`)
+      setError(`Failed to create task: ${message}`)
     }
   }
 
   const handleUpdateStatus = async (taskId: string, status: TaskStatus) => {
+    setError(null)
     try {
       await updateTask(taskId, { status })
       await loadTasks()
     } catch (error) {
       console.error('Failed to update task:', error)
-      alert('Failed to update task. Please try again.')
+      setError('Failed to update task. Please try again.')
     }
   }
 
   const handleDeleteTask = async (taskId: string) => {
+    setError(null)
     try {
       await deleteTask(taskId)
       await loadTasks()
     } catch (error) {
       console.error('Failed to delete task:', error)
-      alert('Failed to delete task. Please try again.')
+      setError('Failed to delete task. Please try again.')
     }
   }
 
@@ -137,6 +141,18 @@ export default function TasksPage() {
           New Task
         </Button>
       </div>
+
+      {error && (
+        <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 text-sm">
+          {error}
+          <button
+            onClick={() => setError(null)}
+            className="ml-4 text-red-600 hover:text-red-800 underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {showCreateForm && (
         <Card>
